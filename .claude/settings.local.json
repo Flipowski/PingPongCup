@@ -28,7 +28,9 @@
       "PowerShell($env:PATH = \"$env:LOCALAPPDATA\\\\nodejs;$env:PATH\"; cd \"c:\\\\Users\\\\unger002\\\\git\\\\PingPongCup\"; & \"$env:LOCALAPPDATA\\\\nodejs\\\\npx.cmd\" shadcn@latest init --defaults 2>&1 | Select-Object -Last 15)",
       "PowerShell($env:PATH = \"$env:LOCALAPPDATA\\\\nodejs;$env:PATH\"; cd \"c:\\\\Users\\\\unger002\\\\git\\\\PingPongCup\"; & \"$env:LOCALAPPDATA\\\\nodejs\\\\npx.cmd\" shadcn@latest add card badge avatar table tabs dialog input label separator progress --yes 2>&1 | Select-Object -Last 10)",
       "Bash(mkdir -p \"c:/Users/unger002/git/PingPongCup/src/app/matches/record/[challengeId]\" && echo \"done\")",
-      "PowerShell($env:PATH = \"$env:LOCALAPPDATA\\\\nodejs;$env:PATH\"; cd \"c:\\\\Users\\\\unger002\\\\git\\\\PingPongCup\"; & \"$env:LOCALAPPDATA\\\\nodejs\\\\npm.cmd\" run build 2>&1 | Select-Object -Last 30)"
+      "PowerShell($env:PATH = \"$env:LOCALAPPDATA\\\\nodejs;$env:PATH\"; cd \"c:\\\\Users\\\\unger002\\\\git\\\\PingPongCup\"; & \"$env:LOCALAPPDATA\\\\nodejs\\\\npm.cmd\" run build 2>&1 | Select-Object -Last 30)",
+      "PowerShell(cmdkey /delete:LegacyGeneric:target=git:https://github.com 2>&1)",
+      "PowerShell(cmdkey /delete:LegacyGeneric:target=https://github.com 2>&1)"
     ],
     "additionalDirectories": [
       "c:\\Users\\unger002\\git\\PingPongCup\\src\\app\\matches\\record"
