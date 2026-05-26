@@ -1,0 +1,37 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell($env:PATH)",
+      "PowerShell(winget --version)",
+      "PowerShell(winget install OpenJS.NodeJS.LTS --accept-source-agreements --accept-package-agreements)",
+      "PowerShell(winget source update)",
+      "PowerShell($url = \"https://nodejs.org/dist/v22.16.0/node-v22.16.0-x64.msi\"; $out = \"$env:TEMP\\\\nodejs-lts.msi\"; Invoke-WebRequest -Uri $url -OutFile $out -UseBasicParsing; Write-Host \"Downloaded to $out\")",
+      "PowerShell(Start-Process msiexec.exe -ArgumentList \"/i `\"$env:TEMP\\\\nodejs-lts.msi`\" /qn /norestart\" -Wait -PassThru | Select-Object ExitCode)",
+      "PowerShell($env:PATH = [System.Environment]::GetEnvironmentVariable\\(\"PATH\", \"Machine\"\\) + \";\" + [System.Environment]::GetEnvironmentVariable\\(\"PATH\", \"User\"\\); & \"C:\\\\Program Files\\\\nodejs\\\\node.exe\" --version; & \"C:\\\\Program Files\\\\nodejs\\\\npm.cmd\" --version)",
+      "PowerShell(Get-Content \"$env:TEMP\\\\nodejs-install.log\" | Select-String -Pattern \"error|fail|1603\" -CaseSensitive:$false | Select-Object -First 30)",
+      "PowerShell(Get-ChildItem \"$env:LOCALAPPDATA\\\\nodejs-extract\" -ErrorAction SilentlyContinue; Get-ChildItem \"$env:LOCALAPPDATA\\\\nodejs\" -ErrorAction SilentlyContinue | Select-Object -First 10)",
+      "PowerShell($src = \"$env:LOCALAPPDATA\\\\nodejs-extract\\\\node-v22.16.0-win-x64\"; $dst = \"$env:LOCALAPPDATA\\\\nodejs\"; if \\(Test-Path $dst\\) { Remove-Item $dst -Recurse -Force }; Move-Item $src $dst; & \"$dst\\\\node.exe\" --version; & \"$dst\\\\npm.cmd\" --version)",
+      "PowerShell(Get-ChildItem \"c:\\\\Users\\\\unger002\\\\git\\\\pingpong-cup\" -Force | Where-Object { $_.Name -ne \".git\" } | ForEach-Object { Move-Item $_.FullName \"c:\\\\Users\\\\unger002\\\\git\\\\PingPongCup\\\\\" -Force }; Write-Host \"Moved. Cleaning up...\"; Remove-Item \"c:\\\\Users\\\\unger002\\\\git\\\\pingpong-cup\" -Recurse -Force; Write-Host \"Done\"; Get-ChildItem \"c:\\\\Users\\\\unger002\\\\git\\\\PingPongCup\" | Select-Object Name)",
+      "PowerShell($env:PATH = \"$env:LOCALAPPDATA\\\\nodejs;$env:PATH\"; cd \"c:\\\\Users\\\\unger002\\\\git\\\\PingPongCup\"; & \"$env:LOCALAPPDATA\\\\nodejs\\\\npm.cmd\" install @supabase/supabase-js @supabase/ssr qrcode date-fns lucide-react class-variance-authority clsx tailwind-merge 2>&1 | tail -5)",
+      "PowerShell($env:PATH = \"$env:LOCALAPPDATA\\\\nodejs;$env:PATH\"; cd \"c:\\\\Users\\\\unger002\\\\git\\\\PingPongCup\"; & \"$env:LOCALAPPDATA\\\\nodejs\\\\npm.cmd\" install @supabase/supabase-js @supabase/ssr qrcode date-fns lucide-react class-variance-authority clsx tailwind-merge 2>&1 | Select-Object -Last 8)",
+      "PowerShell($env:PATH = \"$env:LOCALAPPDATA\\\\nodejs;$env:PATH\"; cd \"c:\\\\Users\\\\unger002\\\\git\\\\PingPongCup\"; & \"$env:LOCALAPPDATA\\\\nodejs\\\\npm.cmd\" install --save-dev @types/qrcode 2>&1 | Select-Object -Last 4)",
+      "PowerShell($env:PATH = \"$env:LOCALAPPDATA\\\\nodejs;$env:PATH\"; cd \"c:\\\\Users\\\\unger002\\\\git\\\\PingPongCup\"; echo '{\"style\":\"default\",\"rsc\":true,\"tsx\":true,\"tailwind\":{\"config\":\"tailwind.config.ts\",\"css\":\"src/app/globals.css\",\"baseColor\":\"slate\",\"cssVariables\":true},\"aliases\":{\"components\":\"@/components\",\"utils\":\"@/lib/utils\",\"ui\":\"@/components/ui\",\"lib\":\"@/lib\",\"hooks\":\"@/hooks\"}}' | Out-File -FilePath \"components.json\" -Encoding utf8; Write-Host \"components.json created\")",
+      "PowerShell($env:PATH = \"$env:LOCALAPPDATA\\\\nodejs;$env:PATH\"; cd \"c:\\\\Users\\\\unger002\\\\git\\\\PingPongCup\"; & \"$env:LOCALAPPDATA\\\\nodejs\\\\npx.cmd\" shadcn@latest add button card badge avatar table tabs dialog input label toast --yes 2>&1 | Select-Object -Last 10)",
+      "PowerShell($env:PATH = \"$env:LOCALAPPDATA\\\\nodejs;$env:PATH\"; cd \"c:\\\\Users\\\\unger002\\\\git\\\\PingPongCup\"; & \"$env:LOCALAPPDATA\\\\nodejs\\\\npx.cmd\" shadcn@latest init --yes 2>&1)",
+      "Bash(mkdir -p \"c:/Users/unger002/git/PingPongCup/src/lib/supabase\")",
+      "Bash(mkdir -p \"c:/Users/unger002/git/PingPongCup/src/components/ui\")",
+      "Bash(mkdir -p \"c:/Users/unger002/git/PingPongCup/src/app/dashboard\")",
+      "Bash(mkdir -p \"c:/Users/unger002/git/PingPongCup/src/app/profile/[id]\")",
+      "Bash(mkdir -p \"c:/Users/unger002/git/PingPongCup/src/app/challenges\")",
+      "PowerShell($env:PATH = \"$env:LOCALAPPDATA\\\\nodejs;$env:PATH\"; cd \"c:\\\\Users\\\\unger002\\\\git\\\\PingPongCup\"; echo \"y\" | & \"$env:LOCALAPPDATA\\\\nodejs\\\\npx.cmd\" shadcn@latest init --yes 2>&1 | Select-Object -Last 15)",
+      "PowerShell($env:PATH = \"$env:LOCALAPPDATA\\\\nodejs;$env:PATH\"; cd \"c:\\\\Users\\\\unger002\\\\git\\\\PingPongCup\"; \"n\" | & \"$env:LOCALAPPDATA\\\\nodejs\\\\npx.cmd\" shadcn@latest init --yes 2>&1 | Select-Object -Last 10)",
+      "PowerShell($env:PATH = \"$env:LOCALAPPDATA\\\\nodejs;$env:PATH\"; cd \"c:\\\\Users\\\\unger002\\\\git\\\\PingPongCup\"; & \"$env:LOCALAPPDATA\\\\nodejs\\\\npx.cmd\" shadcn@latest init --defaults 2>&1 | Select-Object -Last 15)",
+      "PowerShell($env:PATH = \"$env:LOCALAPPDATA\\\\nodejs;$env:PATH\"; cd \"c:\\\\Users\\\\unger002\\\\git\\\\PingPongCup\"; & \"$env:LOCALAPPDATA\\\\nodejs\\\\npx.cmd\" shadcn@latest add card badge avatar table tabs dialog input label separator progress --yes 2>&1 | Select-Object -Last 10)",
+      "Bash(mkdir -p \"c:/Users/unger002/git/PingPongCup/src/app/matches/record/[challengeId]\" && echo \"done\")",
+      "PowerShell($env:PATH = \"$env:LOCALAPPDATA\\\\nodejs;$env:PATH\"; cd \"c:\\\\Users\\\\unger002\\\\git\\\\PingPongCup\"; & \"$env:LOCALAPPDATA\\\\nodejs\\\\npm.cmd\" run build 2>&1 | Select-Object -Last 30)"
+    ],
+    "additionalDirectories": [
+      "c:\\Users\\unger002\\git\\PingPongCup\\src\\app\\matches\\record"
+    ]
+  }
+}
