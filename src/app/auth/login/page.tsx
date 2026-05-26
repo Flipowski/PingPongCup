@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
+import { useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -9,9 +10,12 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 
 export default function LoginPage() {
   const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [mode, setMode] = useState<'magic' | 'password'>('magic')
   const [loading, setLoading] = useState(false)
   const [sent, setSent] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const router = useRouter()
 
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault()
@@ -19,15 +23,24 @@ export default function LoginPage() {
     setError(null)
 
     const supabase = createClient()
-    const { error } = await supabase.auth.signInWithOtp({
-      email,
-      options: { emailRedirectTo: `${window.location.origin}/auth/callback` },
-    })
 
-    if (error) {
-      setError(error.message)
+    if (mode === 'password') {
+      const { error } = await supabase.auth.signInWithPassword({ email, password })
+      if (error) {
+        setError(error.message)
+      } else {
+        router.push('/dashboard')
+      }
     } else {
-      setSent(true)
+      const { error } = await supabase.auth.signInWithOtp({
+        email,
+        options: { emailRedirectTo: `${window.location.origin}/auth/callback` },
+      })
+      if (error) {
+        setError(error.message)
+      } else {
+        setSent(true)
+      }
     }
     setLoading(false)
   }
@@ -62,10 +75,29 @@ export default function LoginPage() {
                   required
                 />
               </div>
+              {mode === 'password' && (
+                <div className="space-y-2">
+                  <Label htmlFor="password">Wachtwoord</Label>
+                  <Input
+                    id="password"
+                    type="password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
+                  />
+                </div>
+              )}
               {error && <p className="text-sm text-destructive">{error}</p>}
               <Button type="submit" className="w-full" disabled={loading}>
-                {loading ? 'Versturen...' : 'Stuur magic link'}
+                {loading ? 'Bezig...' : mode === 'password' ? 'Inloggen' : 'Stuur magic link'}
               </Button>
+              <button
+                type="button"
+                onClick={() => { setMode(mode === 'magic' ? 'password' : 'magic'); setError(null) }}
+                className="w-full text-xs text-muted-foreground hover:text-foreground text-center transition-colors"
+              >
+                {mode === 'magic' ? 'Inloggen met wachtwoord' : 'Inloggen met magic link'}
+              </button>
             </form>
           )}
         </CardContent>
